@@ -11,12 +11,13 @@ import {
   getMint,
   mintTo,
 } from "@solana/spl-token";
-import { PublicKey } from "@solana/web3.js";
+import { Keypair, PublicKey } from "@solana/web3.js";
+import type { LiquidityVault } from "../target/types/liquidity_vault";
 
 describe("liquidity_vault", () => {
   const provider = anchor.AnchorProvider.env();
   anchor.setProvider(provider);
-  const program = anchor.workspace.LiquidityVault as Program<any>;
+  const program = anchor.workspace.LiquidityVault as Program<LiquidityVault>;
   const admin = provider.wallet.publicKey;
   let assetMint: PublicKey;
   let vault: PublicKey;
@@ -57,7 +58,7 @@ describe("liquidity_vault", () => {
   });
 
   it("initializes the vault PDAs and share mint", async () => {
-    await program.methods.initializeVault().accounts({
+    await program.methods.initializeVault().accountsPartial({
       vault,
       shareMint,
       vaultToken,
@@ -76,7 +77,7 @@ describe("liquidity_vault", () => {
   });
 
   it("deposits, mints proportional shares, and withdraws with PDA signer CPI", async () => {
-    await program.methods.openPosition().accounts({
+    await program.methods.openPosition().accountsPartial({
       vault,
       position,
       owner: admin,
@@ -90,7 +91,7 @@ describe("liquidity_vault", () => {
       admin,
       2_000_000_000,
     );
-    await program.methods.deposit(new anchor.BN(1_000_000_000), new anchor.BN(990_000_000)).accounts({
+    await program.methods.deposit(new anchor.BN(1_000_000_000), new anchor.BN(990_000_000)).accountsPartial({
       vault,
       shareMint,
       vaultToken,
@@ -120,7 +121,7 @@ describe("liquidity_vault", () => {
       admin,
       100_000_000,
     );
-    await program.methods.deposit(new anchor.BN(110_000_000), new anchor.BN(99_000_000)).accounts({
+    await program.methods.deposit(new anchor.BN(110_000_000), new anchor.BN(99_000_000)).accountsPartial({
       vault,
       shareMint,
       vaultToken,
@@ -137,7 +138,7 @@ describe("liquidity_vault", () => {
     expect((await getAccount(provider.connection, userShare)).amount).to.equal(1_100_000_000n);
     const depositBalanceBefore = (await getAccount(provider.connection, userAsset)).amount;
     try {
-      await program.methods.deposit(new anchor.BN(10_000_000), new anchor.BN(11_000_000)).accounts({
+      await program.methods.deposit(new anchor.BN(10_000_000), new anchor.BN(11_000_000)).accountsPartial({
         vault,
         shareMint,
         vaultToken,
@@ -158,7 +159,7 @@ describe("liquidity_vault", () => {
 
     const sharesBeforeRejectedWithdrawal = (await getAccount(provider.connection, userShare)).amount;
     try {
-      await program.methods.withdraw(new anchor.BN(10_000_000), new anchor.BN(12_000_000)).accounts({
+      await program.methods.withdraw(new anchor.BN(10_000_000), new anchor.BN(12_000_000)).accountsPartial({
         vault,
         shareMint,
         vaultToken,
@@ -177,8 +178,34 @@ describe("liquidity_vault", () => {
     }
     expect((await getAccount(provider.connection, userShare)).amount).to.equal(sharesBeforeRejectedWithdrawal);
 
+    const unrelatedWallet = Keypair.generate();
+    const unrelatedShareAccount = (await getOrCreateAssociatedTokenAccount(
+      provider.connection,
+      (provider.wallet as Wallet).payer,
+      shareMint,
+      unrelatedWallet.publicKey,
+    )).address;
+    try {
+      await program.methods.withdraw(new anchor.BN(1), new anchor.BN(1)).accountsPartial({
+        vault,
+        shareMint,
+        vaultToken,
+        assetMint,
+        userAssetAccount: userAsset,
+        userShareAccount: unrelatedShareAccount,
+        position,
+        owner: admin,
+        tokenProgram: TOKEN_PROGRAM_ID,
+        associatedTokenProgram: ASSOCIATED_TOKEN_PROGRAM_ID,
+        systemProgram: anchor.web3.SystemProgram.programId,
+      }).rpc();
+      expect.fail("a wallet must not withdraw shares owned by another wallet");
+    } catch (error) {
+      expect(String(error)).to.match(/Constraint/);
+    }
+
     const userBalanceBefore = (await getAccount(provider.connection, userAsset)).amount;
-    await program.methods.withdraw(new anchor.BN(1_100_000_000), new anchor.BN(1_197_900_000)).accounts({
+    await program.methods.withdraw(new anchor.BN(1_100_000_000), new anchor.BN(1_197_900_000)).accountsPartial({
       vault,
       shareMint,
       vaultToken,
@@ -202,7 +229,7 @@ describe("liquidity_vault", () => {
 
   it("rejects a zero deposit", async () => {
     try {
-      await program.methods.deposit(new anchor.BN(0), new anchor.BN(0)).accounts({
+      await program.methods.deposit(new anchor.BN(0), new anchor.BN(0)).accountsPartial({
         vault,
         shareMint,
         vaultToken,

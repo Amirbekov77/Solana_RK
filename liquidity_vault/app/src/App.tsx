@@ -16,6 +16,7 @@ import {
 import { Buffer } from "buffer";
 import { ComputeBudgetProgram, Keypair, LAMPORTS_PER_SOL, PublicKey, SystemProgram, Transaction, TransactionInstruction } from "@solana/web3.js";
 import { assetsForWithdrawal, formatTokenAmount, minimumAmountOut, parseTokenAmount, sharesForDeposit } from "./math";
+import DemoDay from "./DemoDay";
 
 const PROGRAM_ID = new PublicKey("3HPSWsJ7eQC2twNqyjXajbVnhHma7yibFvPTRC8guVUq");
 const DEFAULT_RPC = "http://127.0.0.1:8899";
@@ -456,6 +457,7 @@ export default function App() {
         <a className="side-link" href="#position"><span className="nav-icon">◉</span> Менің үлесім</a>
         <a className="side-link" href="#activity"><span className="nav-icon">↗</span> Белсенділік</a>
         <a className="side-link" href="#admin"><span className="nav-icon">⌑</span> Әкімші</a>
+        <a className="side-link" href="#demo-day" title="15-апта: Demo Day"><span className="nav-icon">15</span> Demo Day</a>
         <div className="sidebar-bottom">
           <div className="safety-card">
             <div className="safety-icon">⌑</div>
@@ -653,6 +655,7 @@ export default function App() {
             <div className="explain-step"><span>03</span><div><strong>Қауіпсіз шығару</strong><p>Share жағылады; PDA өз қолтаңбасымен активті иесіне қайтарады.</p></div></div>
           </div>
         </section>
+        <DemoDay />
         <footer className="footer"><span>CANOPY · SOLANA VAULT DEMO</span><span>Non-custodial by design · {RPC_URL}</span></footer>
       </main>
     </div>

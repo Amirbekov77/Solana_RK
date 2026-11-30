@@ -1,0 +1,19 @@
+{
+  "module": "14_capstone_creator_pay",
+  "status": "SUCCESS",
+  "program_id": "Fv3WvmspvcUCd7HJ8Kb2NeNvmTXmuEFvF2qVZqBsRQkV",
+  "platform_pda": "HUrmspw4kHS4F5cjKo2EAV1tAWYqDcbxq27NtmfwUqrD",
+  "reward_mint": "7vMmPz8Q4CGbTKCZokfdL1ayWifT4HFGjRT6cMhqe5Ws",
+  "stable_mint": "BGTS7vqHnskCcqFNvf4UE266vqXwJmwvwBG2cN5byVk2",
+  "creator": {
+    "handle": "alice",
+    "pda": "AAEPv53JDhejJiPGA2NZvJqNziUigyphtop2iHQEqoYy",
+    "total_tips": 2
+  },
+  "tx": {
+    "init": "2NHoWs4dqx5HfjnnEhmgdhEDwTonWtdEhybhsiTZwY59n3EVgBcmUKBQWZQkzX11g4WDSLszs5MWQyuw97CQMYc",
+    "register": "44ePUJY3tbheE1f1tfrwxQSKfhbZecTpGBixVxgE8gEjTKrkGr2DkJaewvNWhL89sz9rAxVVVaKhF8GKkL6dqwFg",
+    "tipSol": "5yyZHVRmpvPHNxgLEg6PvGQWnoX7r3sR1YF9KYa1x8qQ9xfEvh2UycUSC6Y95eiYBeRA1QzoLZprCDWSVNkSWvwT",
+    "tipStable": "37CCap3WDyg8Ho8PTMzmtrespkxSb8bBnU91enQbkhcBve6BNjF9ojoGPRtdRhZE6ygBZUxcy4Z6D1AS3MT2yTFZ"
+  }
+}

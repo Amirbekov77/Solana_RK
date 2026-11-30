@@ -1,0 +1,23 @@
+{
+  "signature": "3YppbpaAkUJ2U3EnvJo6yxRyZqQgRCdFrDyL42UhGaMSCBVpEsYwH5u2eUMtdpqxBxhiazFAKkkUvu8Pc5mqY7wN",
+  "expected": {
+    "asset": "tUSD",
+    "amount": 15,
+    "message": "CPI explained perfectly"
+  },
+  "logs": [
+    "Program Fv3WvmspvcUCd7HJ8Kb2NeNvmTXmuEFvF2qVZqBsRQkV invoke [1]",
+    "Program log: Instruction: TipStable",
+    "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [2]",
+    "Program log: Instruction: TransferChecked",
+    "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 8354 of 169093 compute units",
+    "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program log: Instruction: MintTo",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4492 of 158013 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program data: 1SS/MhwZvfz4zJhNfTClwpV/2X9QEdJjZ5S9ys2fF3tGHaWZUBFUvxmgBjWeeBESYL/NqRdiy/+CQ/T8M1urfeL85FlUzdpPAcDh5AAAAAAAwOHkAAAAAAAXAAAAQ1BJIGV4cGxhaW5lZCBwZXJmZWN0bHkCAAAAAAAAAA==",
+    "Program Fv3WvmspvcUCd7HJ8Kb2NeNvmTXmuEFvF2qVZqBsRQkV consumed 48203 of 200000 compute units",
+    "Program Fv3WvmspvcUCd7HJ8Kb2NeNvmTXmuEFvF2qVZqBsRQkV success"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "signature": "5B7zKVAWUm5sgvArk6wn4Dv2616pw1H6G7YeApPpzWFiUAWUZ4LByXnv8Ec9QcQ8CfFZdLXStyAw2rScPVUEePoK",
+  "expected": {
+    "asset": "SOL",
+    "amount": 0.1,
+    "message": "this track slaps",
+    "reward": 10
+  },
+  "logs": [
+    "Program Fv3WvmspvcUCd7HJ8Kb2NeNvmTXmuEFvF2qVZqBsRQkV invoke [1]",
+    "Program log: Instruction: TipSol",
+    "Program 11111111111111111111111111111111 invoke [2]",
+    "Program 11111111111111111111111111111111 success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program log: Instruction: MintTo",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4492 of 173259 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program data: 1SS/MhwZvfy558e4G/K3+oymsX1yBbOPkezKV7gJjnEKhcEmR8/b0hmgBjWeeBESYL/NqRdiy/+CQ/T8M1urfeL85FlUzdpPAADh9QUAAAAAgJaYAAAAAAAQAAAAdGhpcyB0cmFjayBzbGFwcwEAAAAAAAAA",
+    "Program Fv3WvmspvcUCd7HJ8Kb2NeNvmTXmuEFvF2qVZqBsRQkV consumed 32793 of 200000 compute units",
+    "Program Fv3WvmspvcUCd7HJ8Kb2NeNvmTXmuEFvF2qVZqBsRQkV success"
+  ]
+}

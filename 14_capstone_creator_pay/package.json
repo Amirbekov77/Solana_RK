@@ -1,0 +1,27 @@
+{
+  "name": "14-capstone-creator-pay",
+  "version": "0.1.0",
+  "description": "Creator Pay capstone: program, tests and demo seeding",
+  "scripts": {
+    "test": "ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts",
+    "seed": "tsx scripts/seed_demo.ts",
+    "faucet": "tsx scripts/faucet.ts",
+    "validator": "solana-test-validator --reset --quiet --bpf-program Fv3WvmspvcUCd7HJ8Kb2NeNvmTXmuEFvF2qVZqBsRQkV target/deploy/creator_pay.so"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.30.1",
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.95.8"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.1.0",
+    "@types/chai": "^4.3.0",
+    "@types/mocha": "^9.0.0",
+    "@types/node": "^22.10.2",
+    "chai": "^4.3.4",
+    "mocha": "^9.0.3",
+    "ts-mocha": "^10.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

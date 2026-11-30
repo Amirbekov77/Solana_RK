@@ -1,0 +1,20 @@
+{
+  "rpc": "http://127.0.0.1:8899",
+  "program_id": "Fv3WvmspvcUCd7HJ8Kb2NeNvmTXmuEFvF2qVZqBsRQkV",
+  "stable_mint": "BGTS7vqHnskCcqFNvf4UE266vqXwJmwvwBG2cN5byVk2",
+  "creators": [
+    {
+      "handle": "alice",
+      "authority": "DHAvwhV7nbmmGrScbCpKi9HrjeyrFNMygdehziDp3Ubi"
+    },
+    {
+      "handle": "bob-music",
+      "authority": "ELvE2agVhi1zp71TdMhhbPLaNCBV4vsg7jqVrLa3kRwp"
+    },
+    {
+      "handle": "aru-art",
+      "authority": "GjmhjVYX5DEmaSZ32MeCXbLnxce5QVLdHKrWKS4E6dVn"
+    }
+  ],
+  "fan": "5gevQzgj4Z5U5sqjX4xwxhPCikwxAp18cPr1PPMSZHoK"
+}
